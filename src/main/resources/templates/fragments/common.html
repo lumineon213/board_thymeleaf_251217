@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4" th:fragment="menu"> -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4" th:fragment="menu(v_menu)">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">스프링부트</a>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <!-- <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">홈</a></li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" th:classappend="${v_menu} == 'home' ? 'active'" th:href="@{/}" href="#">홈</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:classappend="${v_menu} == 'board' ? 'active'" th:href="@{/board/list}" href="#">게시판</a>
+                    </li>
+                </ul>
+                <!--      <form class="d-flex" role="search"> <input class="form-control me-2" type="search" placeholder="Search"-->
+                <!--                                                 aria-label="Search"> <button class="btn btn-outline-success" type="submit">Search</button>-->
+                <!--      </form>-->
+            </div>
+        </div>
+    </nav>
+</body>
+ 
+</html>
